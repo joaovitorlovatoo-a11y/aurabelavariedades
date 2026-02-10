@@ -1,0 +1,287 @@
+/* Importante: Define o modelo de caixa para facilitar o layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh; 
+    font-family: sans-serif; 
+    
+
+}
+
+.cabecalho {
+    background-image: url('./img/fundo.png'); /* Mude 'imagens/fundo-beleza.jpg' para o caminho da sua imagem de fundo */
+
+
+
+    
+    height: 650px; 
+    width: 100%;
+    
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-around; 
+    align-items: flex-start; 
+    padding-top: 20px; 
+    
+    position: relative; 
+}
+
+.cabecalho::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(243, 226, 214, 0.5); 
+    backdrop-filter: blur(2px); 
+    z-index: 1; 
+}
+
+/* Garante que o conteúdo do cabeçalho fique acima da sobreposição */
+.menu-nav, .logo-titulo { /* Adicionado .logo-titulo aqui */
+    z-index: 2; 
+}
+
+.menu-nav {
+    display: flex;
+    gap: 30px; 
+}
+
+.menu-nav a {
+    text-decoration: none;
+    color: #f7a052; 
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 1px;
+    padding: 45px 1px;
+    text-transform: uppercase;
+}
+
+.menu-nav a:hover {
+    color: #ffd8a4;
+}
+
+
+
+/* Novo estilo para a imagem do título */
+.logo-titulo {
+    position: absolute; /* Posiciona de forma absoluta para centralizar no meio superior */
+    top: 10px; /* Ajuste para descer ou subir a imagem */
+    left: 50%;
+    transform: translateX(-50%); /* Garante a centralização horizontal perfeita */
+    max-width: 500px; /* Define uma largura máxima para a imagem do título */
+    height: auto; /* Mantém a proporção da imagem */
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.2)); /* Adiciona uma sombra sutil */
+}
+
+
+
+
+
+/* --- ESTILOS PARA O CONTEÚDO PRINCIPAL (MAIN) E PRODUTOS --- */
+
+.conteudo-principal {
+    background-color: #F8F4F0; /* Fundo claro para a área de produtos */
+    padding: 40px 20px;
+    min-height: calc(100vh - 400px); 
+    text-align: center;
+}
+
+.titulo-secao {
+    font-size: 28px;
+    color: #f7a052; 
+    margin-bottom: 30px;
+    font-family: 'Georgia', serif;
+}
+
+.container-produtos {
+    display: flex;
+    justify-content: center; 
+    gap: 30px; 
+    flex-wrap: wrap; 
+}
+
+.cartao-produto {
+    background-color: #FFFFFF; 
+    border: 1px solid #EAEAEA;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    
+}
+
+.cartao-produto:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.imagem-produto {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: start;
+}
+
+.nome-produto {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+    height: 45px; 
+    overflow: hidden;
+}
+
+.preco-produto {
+    font-size: 24px;
+    color: #f7a052; 
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.botao-comprar {
+    background-color: #f7a052;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px; 
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.botao-comprar:hover {
+    background-color: #e08b3e; 
+}
+
+/* LEMBRE-SE de garantir que seu body tenha a cor de fundo certa (se tiver removido a cor escura antes) */
+/* Se a cor de fundo da sua página principal não estiver definida, adicione isto: */
+/*
+body {
+    background-color: #F8F4F0; 
+}
+*/
+
+
+.botao-ver-mais {
+    background-color: #f7a052;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px; 
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.imagem-maquiagens {
+    display: flex;
+    width: 650px;
+    height: 200px;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagem-maquiagens img {
+    width: 100%;
+    height: 250px;
+    display: flex;
+ margin-top: 450px; /* Adiciona 50 pixels de espaço acima da imagem */
+}
+
+
+.botao-proximo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px; /* Espaço entre as setas */
+    width: 80px;  /* Formato mais largo (oval) */
+    height: 45px;
+    background-color: rgba(30, 30, 30, 0.8); /* Fundo escuro transparente */
+    border-radius: 50px; /* Faz o formato de pílula */
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.botao-proximo:hover {
+    background-color: rgba(50, 50, 50, 0.9);
+    transform: scale(1.05);
+}
+
+/* Estilo base das setas */
+.seta {
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid;
+    border-right: 3px solid;
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+/* Cores diferentes para cada seta (estilo o da imagem) */
+.seta-1 { border-color: #444; }    /* Cinza escuro */
+.seta-2 { border-color: #888; }    /* Cinza médio */
+.seta-3 { border-color: #87CEEB; } /* Azul claro brilhante */
+
+
+
+
+/* Container para permitir que os botões fiquem "em cima" da foto */
+.container-foto {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 35px;
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo escuro igual da ref */
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.nav-btn:hover { background-color: rgba(0, 0, 0, 0.8); }
+
+/* Posicionamento nas laterais */
+.btn-esquerdaa { left: 10px; }
+.btn-direitaa { right: 10px; }
+
+/* Estilização das 3 setinhas */
+.seta-dupla { display: flex; gap: 2px; }
+.seta-dupla span {
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+}
+
+/* Cores das setas (Degradê conforme sua imagem) */
+.s1 { border-color: #444; }
+.s2 { border-color: #888; }
+.s3 { border-color: #87CEEB; } /* Azul claro */
+
+/* Inverter setas do botão esquerdo */
+.esquerdaa { transform: rotate(180deg); }
+
